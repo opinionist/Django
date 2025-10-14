@@ -17,7 +17,7 @@ class BoardManager(BaseUserManager):
         if user.role == "staff":
             user.is_staff = True
         
-        user.save(self.db)
+        user.save(using = self.db)
         return user
     def get_by_natural_key(self, email):
         return self.get(**{self.model.USERNAME_FIELD : email})

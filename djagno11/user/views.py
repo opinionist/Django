@@ -9,7 +9,7 @@ User = get_user_model()
 class LoginView(generics.GenericAPIView):
     serializer_class = LoginSerializer
     permission_classes = [permissions.AllowAny]
-    queryset = User.objects.all
+    queryset = User.objects.all()
     def post(self, request):
         email = request.data.get('email')
         password = request.data.get('password')
@@ -18,9 +18,9 @@ class LoginView(generics.GenericAPIView):
             return Response({'error':"존재하지 않는 사용자정보입니다."}, status=400)
         refresh = RefreshToken.for_user(user)
         return Response(
-         {"access" : str(refresh.access_token)},
-         {"refresh" : str(refresh)},
-         {'user' : LoginSerializer(user).data}, status=202   
+         {"access" : str(refresh.access_token),
+         "refresh" : str(refresh),
+         'user' : LoginSerializer(user).data}, status=202   
         )
             
 class RegisterView(generics.CreateAPIView):

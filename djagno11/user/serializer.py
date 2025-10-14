@@ -6,9 +6,12 @@ class RegisterSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ['email', 'name', 'password', 'role']
+        extra_kwargs = {
+            'password' : {'write_only' : True}
+        }
     
     def create(self,validated_data):
-        password = validated_data.pop(password)
+        password = validated_data.pop('password')
         user = User.objects.create_user(password=password, **validated_data)
         return user
     
@@ -16,3 +19,8 @@ class LoginSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ['id', 'email', 'name', 'role']
+        extra_kwargs = {
+            # 'id' : {'write_only' : True},
+            'role' : {'write_only' : True},
+            'name' : {'write_only' : True},
+        }

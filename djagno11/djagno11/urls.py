@@ -21,4 +21,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('board/', include("page.boardurl")),
     path('comment/', include("page.commenturl")),
+    path('auth/', include("user.url")),
 ]
